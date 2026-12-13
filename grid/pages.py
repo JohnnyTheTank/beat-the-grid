@@ -15,6 +15,10 @@ BASE = "/beat-the-grid/"
 SITE = "https://maxliston.github.io/beat-the-grid/"
 
 CHANGELOG = [
+    ("live", "2026-12-13", [
+        "No v1 forecast for 2026-12-13. GitHub skipped every scheduled run between 09:49 UTC on Dec 12 and midnight, so no run happened inside the issue window. It is the third day lost to GitHub's scheduler (after Dec 8 and Dec 10), and the first where runs were skipped rather than started late. v1.1 caught up after midnight, as its rules allow.",
+        "Fix: the job no longer depends on GitHub's scheduler alone. An outside timer checks every hour whether a forecast that is due is still missing and, if so, starts the job right away; those starts are not delayed by GitHub's scheduler. The rules are unchanged: a forecast is still never issued before 12:00 UTC or after its day begins, and an issued forecast is never overwritten.",
+    ]),
     ("live", "2026-12-12", [
         "Salt River Project (SRP) is left out of the live summary from the first scored day (2026-11-17). Since about March 2026, EIA's reported demand for SRP often falls to half its usual level or less while SRP's own forecast stays normal, so both forecasts score daily errors from 10% to over 100%, which can't show which one was closer. All 34 regions were checked the same way: from October to December 2026, SRP's official forecast error was 9 times its 2025 level, and no other scored region was above 2.2 times. The rule is about the data, not the result: SRP was counting as a win for my model.",
         "Effect: SRP is under 1% of demand, but errors that large moved the live averages. Over the 22 scored days my model's average daily error goes from 3.81% to 3.52% and the official one from 4.21% to 3.83%; my model is still closer on 13 of 22 days, and now better in 10 of 30 regions instead of 11 of 31. SRP forecasts are still published and scored, its scores are listed under the live record, and the reason is in forecasts/excluded.json.",

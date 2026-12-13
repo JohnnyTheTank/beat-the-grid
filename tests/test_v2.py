@@ -91,7 +91,11 @@ def test_v11_step_skips_without_downloading_and_never_raises(tmp_path, monkeypat
     live.main_v11()                                                       # folder missing: v1.1 is off
     assert "v1.1 is off" in capsys.readouterr().out
     (tmp_path / "v1.1").mkdir()
-    target = (pd.Timestamp.now(tz="UTC") + pd.Timedelta(days=1)).date()
+    now = pd.Timestamp.now(tz="UTC")
+    # Today's file exists too, so the target is tomorrow at any hour (before 05:00 UTC a missing
+    # today would be the target instead, see v11_target).
+    (tmp_path / "v1.1" / f"{now.date()}.csv").write_text("already here")
+    target = (now + pd.Timedelta(days=1)).date()
     (tmp_path / "v1.1" / f"{target}.csv").write_text("already here")
     live.main_v11()                                                       # backup run: nothing to do, no download
     assert "already issued" in capsys.readouterr().out

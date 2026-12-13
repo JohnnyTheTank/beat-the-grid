@@ -4,5 +4,8 @@
  },
  "2026-12-10": {
   "reason": "Same cause: the runs scheduled for Dec 9 started after midnight UTC, once the issue window had closed, so no forecast was published. The schedule now runs every 3 hours so that a late start still lands inside the window."
+ },
+ "2026-12-13": {
+  "reason": "GitHub skipped every scheduled run between 09:49 UTC on Dec 12 and midnight, so no run happened inside the issue window and no forecast was published. An outside timer now also starts the job whenever a due forecast is still missing, so a forecast no longer depends on GitHub's scheduler alone."
  }
 }

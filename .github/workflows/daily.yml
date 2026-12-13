@@ -8,6 +8,10 @@ name: Daily forecast
 # 2026, which cost two forecasts), or skips them. With a run every 3 hours, several runs still land
 # inside each 12-hour issue window. Extra runs are harmless: an issued forecast is never overwritten,
 # and the data cutoff (06:00 UTC) is the same whenever the job runs. If a run fails, an issue is opened.
+#
+# GitHub can also skip every scheduled run for half a day (it did on 2026-12-12), so an outside timer
+# checks every hour and, whenever a forecast that is due is still missing, starts this workflow through
+# workflow_dispatch. Those starts are not delayed by GitHub's scheduler.
 on:
   schedule:
     - cron: "23 */3 * * *"
