@@ -1,7 +1,7 @@
 /* Region by region: the map and the sortable results table. */
-import { st } from "./state.js?v=517158049e";
-import { $, $$, MINUS, VERDICT, css, fail, gw, hideTip, pct, reduceMotion, row, showTip } from "./util.js?v=517158049e";
-import { select } from "./explorer.js?v=517158049e";
+import { st } from "./state.js?v=2e94abbdc1";
+import { $, $$, MINUS, VERDICT, css, fail, gw, hideTip, pct, reduceMotion, row, showTip } from "./util.js?v=2e94abbdc1";
+import { select } from "./explorer.js?v=2e94abbdc1";
 
 const MAPBASE = "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json";
 let US = null, filter = "all", sortKey = "mean_mw", sortDir = -1, tableAll = false;

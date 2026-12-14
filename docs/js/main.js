@@ -1,13 +1,13 @@
 /* Start-up and navigation: loads the data, draws sections lazily as they approach, and makes in-page jumps land exactly. */
-import { st } from "./state.js?v=517158049e";
-import { $, $$, copyText, fail, reduceMotion } from "./util.js?v=517158049e";
-import { renderFindings, renderHeroChart, renderLiveStrip, renderScoreboard, renderStatus, renderTicker, renderVersion } from "./overview.js?v=517158049e";
-import { renderMap, renderTable, setFilter, toggleTable } from "./regions.js?v=517158049e";
-import { downloadCSV, renderCompare, renderExplorer, renderFindGrid, savedBA, select, syncView, viewFromHash, viewLink } from "./explorer.js?v=517158049e";
-import { bindGlossary, glossify } from "./glossary.js?v=517158049e";
-import { drawGame, game, renderGame } from "./game.js?v=517158049e";
-import { renderBlend, renderMisses, renderPeaks, renderWhen, togglePeaks } from "./analysis.js?v=517158049e";
-import { renderLive } from "./live.js?v=517158049e";
+import { st } from "./state.js?v=2e94abbdc1";
+import { $, $$, copyText, fail, reduceMotion } from "./util.js?v=2e94abbdc1";
+import { renderFindings, renderHeroChart, renderLiveStrip, renderScoreboard, renderStatus, renderTicker, renderVersion } from "./overview.js?v=2e94abbdc1";
+import { renderMap, renderTable, setFilter, toggleTable } from "./regions.js?v=2e94abbdc1";
+import { downloadCSV, renderCompare, renderExplorer, renderFindGrid, savedBA, select, syncView, viewFromHash, viewLink } from "./explorer.js?v=2e94abbdc1";
+import { bindGlossary, glossify } from "./glossary.js?v=2e94abbdc1";
+import { drawGame, game, renderGame } from "./game.js?v=2e94abbdc1";
+import { renderBlend, renderMisses, renderPeaks, renderWhen, togglePeaks } from "./analysis.js?v=2e94abbdc1";
+import { renderLive } from "./live.js?v=2e94abbdc1";
 
 /* ---------- page behaviour: side menu, reveal ---------- */
 export function scrollSpy() {
@@ -20,7 +20,7 @@ export function scrollSpy() {
 let revealIO = null;
 export function observeReveal() {
   if (reduceMotion || !("IntersectionObserver" in window)) { $$(".reveal").forEach((el) => el.classList.add("in")); return; }
-  revealIO = revealIO || new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  revealIO = revealIO || new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }), { rootMargin: "0px 0px 10% 0px" });   // start just below the fold, so fast scrolling never shows empty space
   $$(".reveal:not(.in)").forEach((el) => revealIO.observe(el));
 }
 

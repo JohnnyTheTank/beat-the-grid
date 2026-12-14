@@ -1,7 +1,7 @@
 /* The live record: track-record calendar, live versus backtest, weekly summary, region table, voided and missed forecasts. */
-import { st } from "./state.js?v=517158049e";
-import { $, MINUS, css, fd, hideTip, pct, row, showTip } from "./util.js?v=517158049e";
-import { goExplore } from "./regions.js?v=517158049e";
+import { st } from "./state.js?v=2e94abbdc1";
+import { $, MINUS, css, fd, hideTip, pct, row, showTip } from "./util.js?v=2e94abbdc1";
+import { goExplore } from "./regions.js?v=2e94abbdc1";
 
 /* ---------- live ---------- */
 export function voidNote(L) {

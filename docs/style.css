@@ -313,7 +313,7 @@ form [aria-invalid="true"]{border-color:var(--bad-text)}
 .load-error{color:var(--ink2);font-size:14.5px;padding:var(--s4);border:1px dashed var(--axis);border-radius:var(--r)}
 
 /* ---- scroll reveal (only when JS runs; disabled for reduced motion) ---- */
-.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
 .js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 

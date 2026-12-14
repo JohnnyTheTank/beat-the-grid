@@ -15,6 +15,9 @@ BASE = "/beat-the-grid/"
 SITE = "https://maxliston.github.io/beat-the-grid/"
 
 CHANGELOG = [
+    ("site", "2026-12-14", [
+        "Cards now start fading in just before they scroll into view, and the fade is shorter, so skimming the page quickly never shows an empty card.",
+    ]),
     ("live", "2026-12-13", [
         "No v1 forecast for 2026-12-13. GitHub skipped every scheduled run between 09:49 UTC on Dec 12 and midnight, so no run happened inside the issue window. It is the third day lost to GitHub's scheduler (after Dec 8 and Dec 10), and the first where runs were skipped rather than started late. v1.1 caught up after midnight, as its rules allow.",
         "Fix: the job no longer depends on GitHub's scheduler alone. An outside timer checks every hour whether a forecast that is due is still missing and, if so, starts the job right away; those starts are not delayed by GitHub's scheduler. The rules are unchanged: a forecast is still never issued before 12:00 UTC or after its day begins, and an issued forecast is never overwritten.",
